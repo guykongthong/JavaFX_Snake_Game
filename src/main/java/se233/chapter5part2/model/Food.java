@@ -23,7 +23,7 @@ public class Food {
         Point2D prev_position = this.position;
         do {
             this.position = new Point2D(rn.nextInt(GameStage.WIDTH), rn.nextInt(GameStage.HEIGHT));
-        } while (prev_position.equals(this.position)); // Fixed: use equals() instead of ==
+        } while (prev_position.equals(this.position));
     }
 
     public Point2D getPosition() {

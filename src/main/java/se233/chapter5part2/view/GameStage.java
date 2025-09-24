@@ -5,7 +5,6 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
-import javafx.geometry.Point2D;
 import se233.chapter5part2.model.Snake;
 import se233.chapter5part2.model.Food;
 

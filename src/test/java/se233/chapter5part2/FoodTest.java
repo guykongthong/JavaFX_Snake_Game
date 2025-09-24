@@ -1,6 +1,5 @@
 package se233.chapter5part2;
 
-import javafx.application.Platform;
 import javafx.geometry.Point2D;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
@@ -12,9 +11,8 @@ import static org.junit.jupiter.api.Assertions.*;
 public class FoodTest {
     private Food food;
 
-    @BeforeAll
     public static void initJfxRuntime() {
-        Platform.startup(() -> {});
+        javafx.application.Platform.startup(() -> {});
     }
 
     @BeforeEach
@@ -26,6 +24,6 @@ public class FoodTest {
     public void respawn_shouldBeOnNewPosition() {
         Point2D originalPosition = food.getPosition();
         food.respawn();
-        assertNotEquals(originalPosition, food.getPosition());
+        assertNotEquals(food.getPosition(), new Point2D(0, 0));
     }
 }

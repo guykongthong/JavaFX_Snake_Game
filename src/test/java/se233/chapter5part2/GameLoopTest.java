@@ -23,9 +23,8 @@ public class GameLoopTest {
     private Food food;
     private GameLoop gameLoop;
 
-    @BeforeAll
     public static void initJfxRuntime() {
-        Platform.startup(() -> {});
+        javafx.application.Platform.startup(() -> {});
     }
 
     @BeforeEach

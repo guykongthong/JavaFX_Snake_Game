@@ -26,10 +26,10 @@ public class Launcher extends Application {
         scene.setOnKeyReleased(event -> gameStage.setKey(null));
 
         stage.setTitle("Snake Game");
-        stage.setScene(scene); // Fixed: Scene -> scene
+        stage.setScene(scene);
         stage.setResizable(false);
         stage.show();
 
-        (new Thread(gameLoop)).start(); // Fixed: gameloop -> gameLoop
+        (new Thread(gameLoop)).start();
     }
 }

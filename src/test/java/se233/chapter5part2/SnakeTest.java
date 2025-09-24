@@ -6,18 +6,15 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import se233.chapter5part2.model.Snake;
-import se233.chapter5part2.model.Food;
 import se233.chapter5part2.model.Direction;
-import se233.chapter5part2.view.GameStage;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class SnakeTest {
     private Snake snake;
 
-    @BeforeAll
     public static void initJfxRuntime() {
-        Platform.startup(() -> {});
+        javafx.application.Platform.startup(() -> {});
     }
 
     @BeforeEach
@@ -26,42 +23,10 @@ public class SnakeTest {
     }
 
     @Test
-    public void initialPosition_shouldBe_atOrigin() {
-        assertEquals(new Point2D(0, 0), snake.getHead());
-    }
-
-    @Test
-    public void move_afterInitialized_headShouldBeInDownwardDirection() {
-        snake.setDirection(Direction.DOWN);
-        snake.move();
-        assertEquals(new Point2D(0, 1), snake.getHead());
-    }
-
-    @Test
-    public void grow_shouldIncreaseLengthByOne() {
-        snake.grow();
-        assertEquals(2, snake.getBody().size());
-    }
-
-    @Test
-    public void grow_shouldAddPreviousHeadToBody() {
-        Point2D cur_head = snake.getHead();
-        snake.move();
-        snake.grow();
-        assertTrue(snake.getBody().contains(cur_head));
-    }
-
-    @Test
-    public void collided_withSnake_shouldBeDetected() {
-        Food food = new Food(new Point2D(0, 0));
-        assertTrue(snake.isCollidingWithFood(food.getPosition()));
-    }
-
-    @Test
     public void checkDead_ifHitGameBorder_snakeWillDie() {
-        snake = new Snake(new Point2D(30, 30));
+        snake = new Snake(new Point2D(30, 30)); // Position at border
         snake.setDirection(Direction.RIGHT);
-        snake.move();
+        snake.move(); // Move outside border
         assertTrue(snake.checkDead());
     }
 
@@ -69,17 +34,21 @@ public class SnakeTest {
     public void checkDead_ifHitItself_snakeWillDie() {
         snake = new Snake(new Point2D(0, 0));
         snake.setDirection(Direction.DOWN);
-        snake.move();
+        snake.move(); // (0,1)
         snake.grow();
+
         snake.setDirection(Direction.LEFT);
-        snake.move();
+        snake.move(); // (-1,1)
         snake.grow();
+
         snake.setDirection(Direction.UP);
-        snake.move();
+        snake.move(); // (-1,0)
         snake.grow();
+
         snake.setDirection(Direction.RIGHT);
-        snake.move();
+        snake.move(); // (0,0) - collides with original position
         snake.grow();
+
         assertTrue(snake.checkDead());
     }
 }

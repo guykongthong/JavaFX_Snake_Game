@@ -25,6 +25,12 @@ public class Snake {
         body.add(0, head);
     }
 
+    public boolean checkDead() {
+        boolean isOutOfBounds = head.getX() < 0 || head.getY() < 0 || head.getX() > GameStage.WIDTH || head.getY() > GameStage.HEIGHT;
+        boolean isHitBody = body.lastIndexOf(head) > 0;
+        return isOutOfBounds || isHitBody;
+    }
+
     public void setDirection(Direction direction) {
         this.direction = direction;
     }
@@ -37,26 +43,19 @@ public class Snake {
         return head;
     }
 
-    public boolean collided(Food food) {
-        return head.equals(food.getPosition());
-    }
+    public boolean collided(Food food) { return head.equals(food.getPosition());}
 
-    public void grow() {
-        body.add(prev_tail);
-    }
-
-    public int getLength() {
-        return body.size();
-    }
+    public int getLength() {return body.size();}
 
     public List<Point2D> getBody() {
         return body;
     }
 
-    public boolean checkDead() {
-        boolean isOutOfBound = head.getX() < 0 || head.getY() < 0 ||
-                head.getX() >= GameStage.WIDTH || head.getY() >= GameStage.HEIGHT; // Fixed: use >= for bounds check
-        boolean isHitBody = body.lastIndexOf(head) > 0;
-        return isOutOfBound || isHitBody;
+    public Point2D getPrev_tail() {
+        return prev_tail;
+    }
+
+    public void grow() {
+        body.add(prev_tail);
     }
 }
