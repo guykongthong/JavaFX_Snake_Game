@@ -1,5 +1,7 @@
 package se233.chapter5part2.controller;
 
+import javafx.application.Platform;
+import javafx.scene.control.Alert;
 import javafx.scene.input.KeyCode;
 import se233.chapter5part2.model.Snake;
 import se233.chapter5part2.model.Food;
@@ -43,7 +45,18 @@ public class GameLoop implements Runnable {
         }
         if (snake.checkDead()) {
             running = false;
+            showGameOver();
         }
+    }
+
+    private void showGameOver() {
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Game Over");
+            alert.setHeaderText("Game Over");
+            alert.setContentText("Final Score: " + snake.getScore());
+            alert.showAndWait();
+        });
     }
 
     private void redraw() {

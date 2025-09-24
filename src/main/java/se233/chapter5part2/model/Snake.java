@@ -26,9 +26,10 @@ public class Snake {
     }
 
     public boolean checkDead() {
-        boolean isOutOfBounds = head.getX() < 0 || head.getY() < 0 || head.getX() > GameStage.WIDTH || head.getY() > GameStage.HEIGHT;
+        boolean isOutOfBound = head.getX() < 0 || head.getY() < 0 ||
+                head.getX() >= GameStage.WIDTH || head.getY() >= GameStage.HEIGHT;
         boolean isHitBody = body.lastIndexOf(head) > 0;
-        return isOutOfBounds || isHitBody;
+        return isOutOfBound || isHitBody;
     }
 
     public void setDirection(Direction direction) {
@@ -57,5 +58,9 @@ public class Snake {
 
     public void grow() {
         body.add(prev_tail);
+    }
+
+    public String getScore() {
+        return String.valueOf();
     }
 }
