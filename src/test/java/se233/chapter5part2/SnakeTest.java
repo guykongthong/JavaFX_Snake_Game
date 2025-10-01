@@ -8,6 +8,8 @@ import org.junit.jupiter.api.Test;
 import se233.chapter5part2.model.Snake;
 import se233.chapter5part2.model.Direction;
 
+import java.lang.reflect.Field;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class SnakeTest {
@@ -50,5 +52,32 @@ public class SnakeTest {
         snake.grow();
 
         assertTrue(snake.checkDead());
+    }
+    @Test
+    public void setDirection_fromRightToLeft_shouldPreventReversal() {
+        Snake snake = new Snake(new Point2D(0, 0));
+        snake.setDirection(Direction.RIGHT);
+
+        snake.setDirection(Direction.LEFT); //reversal
+
+        assertEquals(Direction.RIGHT, snake.getDirection(), "Should prevent 180-degree reversal");
+    }
+
+    @Test
+    public void setDirection_fromDownToUp_shouldPreventReversal() {
+        Snake snake = new Snake(new Point2D(0, 0));
+        assertEquals(Direction.DOWN, snake.getDirection(), "Should start with DOWN direction");
+        snake.setDirection(Direction.UP);
+        assertEquals(Direction.DOWN, snake.getDirection(), "Should prevent 180-degree reversal from DOWN to UP");
+    }
+
+    @Test
+    public void setDirection_perpendicularTurn_shouldAllow() {
+        Snake snake = new Snake(new Point2D(0, 0));
+        snake.setDirection(Direction.RIGHT);
+
+        snake.setDirection(Direction.UP); // 90-degree turn
+
+        assertEquals(Direction.UP, snake.getDirection(), "Should allow perpendicular turns");
     }
 }

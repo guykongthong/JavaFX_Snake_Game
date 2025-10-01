@@ -7,6 +7,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import se233.chapter5part2.model.Snake;
 import se233.chapter5part2.model.Food;
+import se233.chapter5part2.model.SpecialFood;
 
 public class GameStage extends Pane {
     public static final int WIDTH = 30;
@@ -22,19 +23,22 @@ public class GameStage extends Pane {
         this.getChildren().add(canvas);
     }
 
-    public void render(Snake snake, Food food) {
+    public void render(Snake snake, Food food, SpecialFood specialFood) {
         GraphicsContext gc = canvas.getGraphicsContext2D();
         gc.clearRect(0, 0, WIDTH * TILE_SIZE, HEIGHT * TILE_SIZE);
 
-        // Draw snake
         gc.setFill(Color.BLUE);
         snake.getBody().forEach(p -> {
             gc.fillRect(p.getX() * TILE_SIZE, p.getY() * TILE_SIZE, TILE_SIZE, TILE_SIZE);
         });
 
-        // Draw food
         gc.setFill(Color.RED);
         gc.fillRect(food.getPosition().getX() * TILE_SIZE, food.getPosition().getY() * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+
+        if (specialFood != null) {
+            gc.setFill(specialFood.getColor());
+            gc.fillRect(specialFood.getPosition().getX() * TILE_SIZE, specialFood.getPosition().getY() * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+        }
     }
 
     public KeyCode getKey() {

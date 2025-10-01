@@ -11,6 +11,7 @@ public class Snake {
     private Point2D head;
     private Point2D prev_tail;
     private List<Point2D> body;
+    private int score;
 
     public Snake(Point2D position) {
         direction = Direction.DOWN;
@@ -32,8 +33,25 @@ public class Snake {
         return isOutOfBound || isHitBody;
     }
 
-    public void setDirection(Direction direction) {
-        this.direction = direction;
+    public void setDirection(Direction newDirection) {
+        System.out.println("setDirection called: current=" + this.direction + ", new=" + newDirection);
+
+        if (this.direction == null) {
+            this.direction = newDirection;
+            return;
+        }
+
+        // Prevent 180-degree reversals
+        if ((this.direction == Direction.RIGHT && newDirection == Direction.LEFT) ||
+            (this.direction == Direction.LEFT && newDirection == Direction.RIGHT) ||
+            (this.direction == Direction.UP && newDirection == Direction.DOWN) ||
+            (this.direction == Direction.DOWN && newDirection == Direction.UP)) {
+            System.out.println("Prevented 180-degree reversal: " + this.direction + " -> " + newDirection);
+            return;
+        }
+
+        this.direction = newDirection;
+        System.out.println("Direction changed to: " + this.direction);
     }
 
     public Direction getDirection() {
@@ -44,9 +62,22 @@ public class Snake {
         return head;
     }
 
-    public boolean collided(Food food) { return head.equals(food.getPosition());}
+    public boolean collided(Food food) {
+        if (head.equals(food.getPosition())) {
+            grow();
+            if (food instanceof SpecialFood) {
+                score += 5; // Special food gives 5 points
+            } else {
+                score++; // Regular food gives 1 point
+            }
+            return true;
+        }
+        return false;
+    }
 
-    public int getLength() {return body.size();}
+    public int getLength() {
+        return body.size();
+    }
 
     public List<Point2D> getBody() {
         return body;
@@ -60,7 +91,7 @@ public class Snake {
         body.add(prev_tail);
     }
 
-    public String getScore() {
-        return String.valueOf();
+    public int getScore() {
+        return score;
     }
 }
